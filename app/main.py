@@ -30,7 +30,7 @@ def handle_cmd(args):
         else:
             print(args[1] + ": not found")
     else:
-        print(command, ": command not found")
+        print(command + ": command not found")
     return True
 
 
