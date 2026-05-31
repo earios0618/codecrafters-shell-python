@@ -47,7 +47,10 @@ def handle_builtin(args):
     elif (command == "pwd"):
         print(os.getcwd())
     elif (command == "cd"):
-        os.chdir(args[1])
+        try:
+            os.chdir(args[1])
+        except FileNotFoundError:
+            print("cd:", args[1] + ": No such file or directory")
     else:
         print(command + ": command not found")
     return True
@@ -56,7 +59,7 @@ def handle_exec(args):
     try:
         process = subprocess.Popen(args)
         process.wait()
-    except: # could not find executable
+    except FileNotFoundError: # could not find executable
         print(args[0] + ": not found")
     return True
 
