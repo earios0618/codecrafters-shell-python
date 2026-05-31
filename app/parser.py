@@ -35,6 +35,15 @@ def parse_cmd(commandLine):
         if (args[i] == ">" or args[i] == "1>"):
             redirect(sys.stdout.fileno(), args[i + 1], 'w')
             remove.extend([i, i + 1])
+        elif (args[i] == "2>"):
+            redirect(sys.stderr.fileno(), args[i + 1], 'w')
+            remove.extend([i, i + 1])
+        elif (args[i] == ">>"):
+            redirect(sys.stdout.fileno(), args[i + 1], 'a')
+            remove.extend([i, i + 1])
+        elif (args[i] == "2>>"):
+            redirect(sys.stderr.fileno(), args[i + 1], 'a')
+            remove.extend([i, i + 1])
     args = [arg for i, arg in enumerate(args) if i not in remove]
     return args
 

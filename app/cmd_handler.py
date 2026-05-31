@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 
 commands = frozenset({
     "exit",
@@ -34,7 +35,7 @@ def handle_builtin(args):
                 if (os.path.isfile(filePath) and os.access(filePath, os.X_OK)):
                     print(args[1], "is", filePath)
                     return True
-            print(args[1] + ": not found")
+            print(args[1] + ": not found", file=sys.stderr)
     elif (command == "pwd"):
         print(os.getcwd())
     elif (command == "cd"):
@@ -43,9 +44,9 @@ def handle_builtin(args):
         try:
             os.chdir(args[1])
         except FileNotFoundError:
-            print("cd:", args[1] + ": No such file or directory")
+            print("cd:", args[1] + ": No such file or directory", file=sys.stderr)
     else:
-        print(command + ": command not found")
+        print(command + ": command not found", file=sys.stderr)
     return True
 
 def handle_exec(args):
@@ -53,5 +54,5 @@ def handle_exec(args):
         process = subprocess.Popen(args)
         process.wait()
     except FileNotFoundError: # could not find executable
-        print(args[0] + ": not found")
+        print(args[0] + ": not found", file=sys.stderr)
     return True
