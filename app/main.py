@@ -24,7 +24,6 @@ def handle_cmd(args):
             if (i != len(args)):
                 print(" ", end="")
         print("") #newline
-        return True
     elif (command == "type"):
         if args[1] in commands:
             print(args[1], "is a shell builtin")
@@ -32,7 +31,7 @@ def handle_cmd(args):
             print(args[1], ": not found")
     else:
         print(command, ": command not found")
-        return True
+    return True
 
 
 if __name__ == "__main__":
