@@ -7,6 +7,8 @@ def parse_cmd(commandLine):
     for ch in commandLine:
         if (takeLiteral):
             takeLiteral = False
+            if (inDouble and not (ch == '"' or ch == '\\' or ch == '$' or ch == '`' or ch == '\n')):
+                arg += '\\'
             arg += ch
         elif (not inDouble and ch == '\''):
             inSingle = not inSingle
