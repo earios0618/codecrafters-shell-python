@@ -1,18 +1,19 @@
 import sys
 
-running = True
 
 def main():
+    running = True
     while (running):
         sys.stdout.write("$ ")
         command = input()
-        handle_cmd(command)
+        running = handle_cmd(command)
 
 def handle_cmd(command):
     if (command == "exit"):
-        running = False
+        return False
     else:
         print(command + ": command not found")
+        return True
 
 
 if __name__ == "__main__":
