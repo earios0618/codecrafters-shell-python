@@ -1,5 +1,6 @@
 import sys
 import os
+import subprocess
 
 commands = frozenset({
     "exit",
@@ -16,6 +17,12 @@ def main():
         running = handle_cmd(args)
 
 def handle_cmd(args):
+    if args[0] in commands:
+        return handle_builtin(args)
+    else:
+        return handle_exec(args)
+
+def handle_builtin(args):
     command = args[0]
     if (command == "exit"):
         return False
@@ -39,6 +46,15 @@ def handle_cmd(args):
         print(command + ": command not found")
     return True
 
-
+def handle_exec(args):
+    for dir in os.environ["PATH"].split(os.pathsep):
+        filePath = os.path.join(dir, args[0])
+        if (os.path.isfile(filePath) and os.access(filePath, os.X_OK)):
+            args[0] = filePath
+            process = subprocess.Popen(args)
+            process.wait()
+            return True
+    print(args[0] + ": not found") # could not find executable
+    return True
 if __name__ == "__main__":
     main()
