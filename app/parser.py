@@ -16,11 +16,7 @@ def parse_cmd(commandLine):
             inDouble = not inDouble
         elif (not inSingle and ch == '\\'):
             takeLiteral = True
-        elif (inDouble):
-            arg += ch
-        elif (inSingle):
-            arg += ch
-        elif (ch == ' '):
+        elif (not inSingle and not inDouble and ch == ' '):
             if (len(arg) >= 1):
                 args.append(arg)
                 arg = ""
