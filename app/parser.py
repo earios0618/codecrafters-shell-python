@@ -14,12 +14,12 @@ def parse_cmd(commandLine):
             inSingle = not inSingle
         elif (not inSingle and ch == '"'):
             inDouble = not inDouble
+        elif (not inSingle and ch == '\\'):
+            takeLiteral = True
         elif (inDouble):
             arg += ch
         elif (inSingle):
             arg += ch
-        elif (ch == '\\'):
-            takeLiteral = True
         elif (ch == ' '):
             if (len(arg) >= 1):
                 args.append(arg)
