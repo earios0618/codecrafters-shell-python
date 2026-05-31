@@ -47,14 +47,12 @@ def handle_builtin(args):
     return True
 
 def handle_exec(args):
-    for dir in os.environ["PATH"].split(os.pathsep):
-        filePath = os.path.join(dir, args[0])
-        if (os.path.isfile(filePath) and os.access(filePath, os.X_OK)):
-            args[0] = filePath
-            process = subprocess.Popen(args)
-            process.wait()
-            return True
-    print(args[0] + ": not found") # could not find executable
+    try:
+        process = subprocess.Popen(args)
+        process.wait()
+    except: # could not find executable
+        print(args[0] + ": not found")
     return True
+
 if __name__ == "__main__":
     main()
