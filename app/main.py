@@ -6,7 +6,8 @@ commands = frozenset({
     "exit",
     "echo",
     "type",
-    "pwd"
+    "pwd",
+    "cd"
 })
 
 def main():
@@ -45,6 +46,8 @@ def handle_builtin(args):
             print(args[1] + ": not found")
     elif (command == "pwd"):
         print(os.getcwd())
+    elif (command == "cd"):
+        os.chdir(args[1])
     else:
         print(command + ": command not found")
     return True
