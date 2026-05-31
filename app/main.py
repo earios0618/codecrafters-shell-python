@@ -47,6 +47,8 @@ def handle_builtin(args):
     elif (command == "pwd"):
         print(os.getcwd())
     elif (command == "cd"):
+        if (args[1] == "~"):
+            args[1] = os.getenv["HOME"]
         try:
             os.chdir(args[1])
         except FileNotFoundError:
