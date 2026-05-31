@@ -28,7 +28,7 @@ def handle_cmd(args):
         if args[1] in commands:
             print(args[1], "is a shell builtin")
         else:
-            print(args[1], ": not found")
+            print(args[1] + ": not found")
     else:
         print(command, ": command not found")
     return True
