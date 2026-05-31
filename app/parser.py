@@ -1,3 +1,6 @@
+import sys
+import os
+
 def parse_cmd(commandLine):
     args = []
     inSingle = False
@@ -25,4 +28,24 @@ def parse_cmd(commandLine):
 
     if (len(arg) >= 1): 
         args.append(arg)
+
+    #handle redirection
+    remove = []
+    for i in range(0, len(args)):
+        if (args[i] == ">" or args[i] == "1>"):
+            redirect(sys.stdout.fileno(), args[i + 1], 'w')
+            remove.extend([i, i + 1])
+    args = [arg for i, arg in enumerate(args) if i not in remove]
     return args
+
+def redirect(changeFD, toPath, mode):
+    flags = 0
+    if (mode == 'w'):
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    elif (mode == 'a'):
+        flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND
+    elif (mode == 'r'):
+        flags = os.O_RDONLY
+    tofile = os.open(toPath, flags)
+    os.dup2(tofile, changeFD)
+    os.close(tofile)
