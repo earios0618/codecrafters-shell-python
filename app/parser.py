@@ -38,7 +38,7 @@ def parse_cmd(commandLine):
         elif (args[i] == "2>"):
             redirect(sys.stderr.fileno(), args[i + 1], 'w')
             remove.extend([i, i + 1])
-        elif (args[i] == ">>"):
+        elif (args[i] == ">>" or args[i] == "1>>"):
             redirect(sys.stdout.fileno(), args[i + 1], 'a')
             remove.extend([i, i + 1])
         elif (args[i] == "2>>"):
