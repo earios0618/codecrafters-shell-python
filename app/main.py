@@ -1,4 +1,5 @@
 import sys
+import os
 
 commands = frozenset({
     "exit",
@@ -28,6 +29,11 @@ def handle_cmd(args):
         if args[1] in commands:
             print(args[1], "is a shell builtin")
         else:
+            for dir in os.environ["PATH"].split(os.pathsep):
+                filePath = os.path.join(dir, args[1])
+                if (os.path.isfile(filePath) and os.access(filePath, os.X_OK)):
+                    print(args[1], "is", filePath)
+                    return True
             print(args[1] + ": not found")
     else:
         print(command + ": command not found")
