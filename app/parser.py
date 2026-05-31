@@ -4,8 +4,12 @@ def parse_cmd(commandLine):
     inDouble = False
     arg = ""
     for ch in commandLine:
-        if (ch == '\''):
+        if (not inDouble and ch == '\''):
             inSingle = not inSingle
+        elif (not inSingle and ch == '"'):
+            inDouble = not inDouble
+        elif (inDouble):
+            arg += ch
         elif (inSingle):
             arg += ch
         elif (ch == ' '):
