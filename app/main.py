@@ -1,5 +1,10 @@
 import sys
 
+commands = frozenset({
+    "exit",
+    "echo",
+    "type"
+})
 
 def main():
     running = True
@@ -20,8 +25,13 @@ def handle_cmd(args):
                 print(" ", end="")
         print("") #newline
         return True
+    elif (command == "type"):
+        if args[1] in commands:
+            print(args[1], "is a shell builtin")
+        else:
+            print(args[1], ": not found")
     else:
-        print(command + ": command not found")
+        print(command, ": command not found")
         return True
 
 
