@@ -5,7 +5,8 @@ import subprocess
 commands = frozenset({
     "exit",
     "echo",
-    "type"
+    "type",
+    "pwd"
 })
 
 def main():
@@ -42,6 +43,8 @@ def handle_builtin(args):
                     print(args[1], "is", filePath)
                     return True
             print(args[1] + ": not found")
+    elif (command == "pwd"):
+        print(os.getcwd())
     else:
         print(command + ": command not found")
     return True
