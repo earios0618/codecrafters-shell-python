@@ -6,6 +6,7 @@ def parse_cmd(commandLine):
     arg = ""
     for ch in commandLine:
         if (takeLiteral):
+            takeLiteral = False
             arg += ch
         elif (not inDouble and ch == '\''):
             inSingle = not inSingle
