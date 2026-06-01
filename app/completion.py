@@ -7,6 +7,8 @@ def cmplt_builtin(text, state):
     if prevText != text:
         prevText = text
         matches = commands.wordTrie.starts_with(text)
+        for i in range(len(matches)):
+            matches[i] = matches[i] + " " #add trailing space
     try:
         return matches[state]
     except IndexError:

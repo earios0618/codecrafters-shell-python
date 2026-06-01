@@ -9,8 +9,9 @@ def main():
     originalIn = os.dup(sys.stdin.fileno())
     originalErr = os.dup(sys.stderr.fileno())
     commands.initialize_trie()
-    readline.parse_and_bind("bind ^I rl_complete")
+    readline.parse_and_bind("tab: complete")
     readline.set_completer(completion.cmplt_builtin)
+    
     while (running):
         commandLine = input("$ ")
         args = parser.parse_cmd(commandLine)
