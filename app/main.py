@@ -1,17 +1,20 @@
 import sys
-from app import cmd_handler, parser
+from app import commands, parser, completion
 import os
+import readline
 
 def main():
     running = True
     originalOut = os.dup(sys.stdout.fileno())
     originalIn = os.dup(sys.stdin.fileno())
     originalErr = os.dup(sys.stderr.fileno())
+    commands.initialize_trie()
+    readline.parse_and_bind("bind ^I rl_complete")
+    readline.set_completer(completion.cmplt_builtin)
     while (running):
-        sys.stdout.write("$ ")
-        commandLine = input()
+        commandLine = input("$ ")
         args = parser.parse_cmd(commandLine)
-        running = cmd_handler.handle_cmd(args)
+        running = commands.handle_cmd(args)
         #restore streams
         os.dup2(originalOut, sys.stdout.fileno())
         os.dup2(originalIn, sys.stdin.fileno())

@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+from app import trie
 
 commands = frozenset({
     "exit",
@@ -9,6 +10,12 @@ commands = frozenset({
     "pwd",
     "cd"
 })
+
+wordTrie = trie.Trie()
+
+def initialize_trie():
+    for command in commands:
+        wordTrie.insert(command)
 
 def handle_cmd(args):
     if args[0] in commands:
