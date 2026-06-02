@@ -8,7 +8,8 @@ commands = frozenset({
     "echo",
     "type",
     "pwd",
-    "cd"
+    "cd",
+    "complete"
 })
 
 wordTrie = trie.Trie()
