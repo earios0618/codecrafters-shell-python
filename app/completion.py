@@ -15,6 +15,7 @@ def cmplt_cmd(text, state):
     global matches, prevText
     if prevText != text:
         prevText = text
+        matches = []
         cmplt_builtin(text)
         cmplt_exec(text)
     return matches[state] if state < len(matches) else None
@@ -31,6 +32,7 @@ def cmplt_file(text, state):
     global matches, prevText
     if prevText != text:
         prevText = text
+        matches = []
         dir = '.' #default to current dir
         beginText = ""
         if '/' in text:
