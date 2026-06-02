@@ -55,7 +55,7 @@ def handle_builtin(args):
             print("cd:", args[1] + ": No such file or directory", file=sys.stderr)
     elif (command == "complete"):
         if (args[1] == "-p"):
-            print("complete:", args[0] + ":", "no completion specification", file=sys.stderr)
+            print("complete:", args[2] + ":", "no completion specification", file=sys.stderr)
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
