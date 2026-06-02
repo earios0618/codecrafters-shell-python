@@ -10,7 +10,7 @@ def main():
     originalErr = os.dup(sys.stderr.fileno())
     commands.initialize_trie()
     readline.parse_and_bind("tab: complete")
-    readline.set_completer(completion.cmplt_builtin)
+    readline.set_completer(completion.cmplt_cmd)
     
     while (running):
         commandLine = input("$ ")

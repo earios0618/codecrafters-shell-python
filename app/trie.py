@@ -26,11 +26,11 @@ class Trie:
 
     def starts_with(self, prefix):
         curr = self.root
+        words = []
         for ch in prefix:
             child = curr.children.get(ch)
             if (child is None):
-                return None
+                return words
             curr = child
-        words = []
         curr.get_words(prefix, words)
         return words
