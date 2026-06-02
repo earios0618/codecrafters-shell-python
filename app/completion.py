@@ -2,7 +2,7 @@ import os
 import readline
 
 from app import commands
-prevText = ""
+prevText = None
 matches = []
 
 def cmplt_builtin(text):
@@ -22,7 +22,7 @@ def cmplt_cmd(text, state):
 def complete(text, state):
     global prevText
     tokens = readline.get_line_buffer().split()
-    if (len(tokens) == 1 or (len(tokens) == 2 and tokens[0] == "type")):
+    if (readline.get_begidx() == 0 or (len(tokens) == 2 and tokens[0] == "type")):
         return cmplt_cmd(text, state)
     else:
         return cmplt_file(text, state) 
@@ -40,7 +40,8 @@ def cmplt_file(text, state):
         try:
             for file in os.listdir(dir):
                 if file.startswith(text):
-                    matches.append(beginText + file + " ") #add trailing space
+                    trailingChar = " " if os.path.isfile(os.path.join(dir, file)) else "/"
+                    matches.append(beginText + file + trailingChar) #add trailing space for files and / for dirs
         except FileNotFoundError:
             pass
     return matches[state] if state < len(matches) else None
