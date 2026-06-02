@@ -11,6 +11,7 @@ def main():
     commands.initialize_trie()
     readline.parse_and_bind("tab: complete")
     readline.set_completer(completion.complete)
+    readline.set_completer_delims(" \t\n;")
     
     while (running):
         commandLine = input("$ ")

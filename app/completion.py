@@ -20,6 +20,7 @@ def cmplt_cmd(text, state):
     return matches[state] if state < len(matches) else None
 
 def complete(text, state):
+    global prevText
     tokens = readline.get_line_buffer().split()
     if (len(tokens) == 1 or (len(tokens) == 2 and tokens[0] == "type")):
         return cmplt_cmd(text, state)
@@ -32,7 +33,7 @@ def cmplt_file(text, state):
         prevText = text
         dir = '.' #default to current dir
         beginText = ""
-        if "/" in text:
+        if '/' in text:
             dir = os.path.dirname(text)
             beginText = dir + "/"
             text = os.path.basename(text)
@@ -41,7 +42,6 @@ def cmplt_file(text, state):
                 if file.startswith(text):
                     matches.append(beginText + file + " ") #add trailing space
         except FileNotFoundError:
-            print("No such file or directory")
             pass
     return matches[state] if state < len(matches) else None
 
