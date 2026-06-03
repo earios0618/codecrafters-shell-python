@@ -20,11 +20,7 @@ def complete(text, state):
         tokens = readline.get_line_buffer().split()
         path = customCmpleters.get(tokens[0])
         if path is not None: #custom completer specified for command
-            process = subprocess.Popen([path, text], stdout=subprocess.PIPE)
-            output, _ = process.communicate()
-            matches = output.decode().splitlines()
-            for i in range(len(matches)):
-                matches[i] += " " #add trailing space for files
+            cmplt_custom(path, tokens, text)
         elif (readline.get_begidx() == 0 or (len(tokens) == 2 and tokens[0] == "type")):
             cmplt_builtin(text)
             cmplt_exec(text)
@@ -58,5 +54,18 @@ def cmplt_exec(text):
         except FileNotFoundError:
             continue
             
-            
+def cmplt_custom(path, tokens, text):
+    global matches
+    prevWord = ""
+    if len(tokens) > 1:
+        #if last char in text is a space, then prev word is the last token, otherwise it's the second to last token
+        if tokens[-1] == text:
+            prevWord = tokens[-2]
+        else:   
+            prevWord = tokens[-1]
+    process = subprocess.Popen([path, tokens[0], text, prevWord], stdout=subprocess.PIPE)
+    output, _ = process.communicate()
+    matches = output.decode().splitlines()
+    for i in range(len(matches)):
+        matches[i] += " " #add trailing space for files
             
