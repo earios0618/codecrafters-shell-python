@@ -62,6 +62,8 @@ def handle_builtin(args):
                 print("complete:", args[2] + ":", "no completion specification", file=sys.stderr)
         elif (args[1] == "-C"):
             completion.customCmpleters[args[3]] = args[2]
+        elif (args[1] == "-r"):
+            completion.customCmpleters.pop(args[2], None) #remove custom completer for command if it exists
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
