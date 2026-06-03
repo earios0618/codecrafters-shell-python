@@ -14,13 +14,17 @@ def main():
     readline.set_completer_delims(" \t\n;")
     
     while (running):
-        commandLine = input("$ ")
-        args = parser.parse_cmd(commandLine)
-        running = commands.handle_cmd(args)
         #restore streams
         os.dup2(originalOut, sys.stdout.fileno())
         os.dup2(originalIn, sys.stdin.fileno())
         os.dup2(originalErr, sys.stderr.fileno())
+        commandLine = input("$ ")
+        args = parser.parse_cmd(commandLine)
+        if (args[-1] == "&"):
+            args = args[:-1] #remove & from args
+            commands.handle_bg(args)
+            continue
+        running = commands.handle_cmd(args)
     #close dupes
     os.close(originalOut)
     os.close(originalIn)

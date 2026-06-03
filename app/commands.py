@@ -14,6 +14,7 @@ commands = frozenset({
 })
 
 wordTrie = trie.Trie()
+bgCount = 0
 
 def initialize_trie():
     for command in commands:
@@ -78,3 +79,16 @@ def handle_exec(args):
     except FileNotFoundError: # could not find executable
         print(args[0] + ": not found", file=sys.stderr)
     return True
+
+def handle_bg(args):
+    global bgCount
+    process = None
+    if args[0] in commands:
+        process = subprocess.Popen([sys.executable, args[0]] + args[1:])
+    else:
+        try:
+            process = subprocess.Popen(args)
+        except FileNotFoundError: # could not find executable
+            print(args[0] + ": not found", file=sys.stderr)
+    bgCount += 1
+    print("[" + str(bgCount) + "]", str(process.pid))
