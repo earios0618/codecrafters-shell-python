@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 from app import trie, completion
+from dataclasses import dataclass
 
 commands = frozenset({
     "exit",
@@ -13,8 +14,16 @@ commands = frozenset({
     "jobs"
 })
 
+@dataclass
+class bgProcess:
+    jobNum: int
+    id: int
+    cmdString: str
+    status: str
+
 wordTrie = trie.Trie()
 bgCount = 0
+bgJobs = [] #list of bgProcess objects representing background jobs
 
 def initialize_trie():
     for command in commands:
@@ -67,7 +76,14 @@ def handle_builtin(args):
         elif (args[1] == "-r"):
             completion.customCmpleters.pop(args[2], None) #remove custom completer for command if it exists
     elif (command == "jobs"):
-        pass
+        for i in range(len(bgJobs)):
+            job = bgJobs[i]
+            print("[" + str(job.jobNum) + "]", end="")
+            if (i == len(bgJobs) - 1):
+                print("+", end=" ")
+            else:
+                print(" ", end=" ")
+            print(f"{job.status:<24}", job.cmdString, sep="")
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
@@ -91,4 +107,5 @@ def handle_bg(args):
         except FileNotFoundError: # could not find executable
             print(args[0] + ": not found", file=sys.stderr)
     bgCount += 1
+    bgJobs.append(bgProcess(bgCount, process.pid, " ".join(args), "Running"))
     print("[" + str(bgCount) + "]", str(process.pid))
