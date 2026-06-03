@@ -23,6 +23,8 @@ def complete(text, state):
             process = subprocess.Popen([path, text], stdout=subprocess.PIPE)
             output, _ = process.communicate()
             matches = output.decode().splitlines()
+            for i in range(len(matches)):
+                matches[i] += " " #add trailing space for files
         elif (readline.get_begidx() == 0 or (len(tokens) == 2 and tokens[0] == "type")):
             cmplt_builtin(text)
             cmplt_exec(text)
