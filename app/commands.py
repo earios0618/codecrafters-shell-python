@@ -58,7 +58,7 @@ def handle_builtin(args):
         if (args[1] == "-p"):
             path = customCmpleters.get(args[2])
             if path is not None:
-                print("complete -C", "\'" + path + "\'", args[3])
+                print("complete -C", "\'" + path + "\'", args[2])
             else:
                 print("complete:", args[2] + ":", "no completion specification", file=sys.stderr)
         elif (args[1] == "-C"):
