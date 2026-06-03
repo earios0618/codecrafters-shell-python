@@ -20,6 +20,7 @@ class bgProcess:
     id: int
     cmdString: str
     status: str
+    process: subprocess.Popen
 
 wordTrie = trie.Trie()
 bgCount = 0
@@ -76,8 +77,14 @@ def handle_builtin(args):
         elif (args[1] == "-r"):
             completion.customCmpleters.pop(args[2], None) #remove custom completer for command if it exists
     elif (command == "jobs"):
+        global bgJobs
+        removeIndices = []
         for i in range(len(bgJobs)):
             job = bgJobs[i]
+            status = subprocess.Popen.poll(job.process) #update job status
+            if (status is not None):
+                job.status = "Done"
+                removeIndices.append(i)
             print("[" + str(job.jobNum) + "]", end="")
             if (i == len(bgJobs) - 1):
                 print("+", end=" ")
@@ -86,6 +93,7 @@ def handle_builtin(args):
             else:
                 print(" ", end=" ")
             print(f"{job.status:<24}", job.cmdString, sep="")
+        bgJobs = [job for i, job in enumerate(bgJobs) if i not in removeIndices] #remove completed jobs from bgJobs list
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
@@ -109,5 +117,5 @@ def handle_bg(args):
         except FileNotFoundError: # could not find executable
             print(args[0] + ": not found", file=sys.stderr)
     bgCount += 1
-    bgJobs.append(bgProcess(bgCount, process.pid, " ".join(args), "Running"))
+    bgJobs.append(bgProcess(bgCount, process.pid, " ".join(args), "Running", process))
     print("[" + str(bgCount) + "]", str(process.pid))
