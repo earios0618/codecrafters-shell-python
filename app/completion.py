@@ -63,6 +63,8 @@ def cmplt_custom(path, tokens, text):
             prevWord = tokens[-2]
         else:   
             prevWord = tokens[-1]
+    os.environ["COMP_LINE"] = readline.get_line_buffer()
+    os.environ["COMP_POINT"] = str(readline.get_endidx())
     process = subprocess.Popen([path, tokens[0], text, prevWord], stdout=subprocess.PIPE)
     output, _ = process.communicate()
     matches = output.decode().splitlines()
