@@ -81,6 +81,8 @@ def handle_builtin(args):
             print("[" + str(job.jobNum) + "]", end="")
             if (i == len(bgJobs) - 1):
                 print("+", end=" ")
+            elif (i == len(bgJobs) - 2):
+                print("-", end=" ")
             else:
                 print(" ", end=" ")
             print(f"{job.status:<24}", job.cmdString, sep="")
