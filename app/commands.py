@@ -1,7 +1,7 @@
 import os
 import subprocess
 import sys
-from app import trie
+from app import trie, completion
 
 commands = frozenset({
     "exit",
@@ -13,7 +13,6 @@ commands = frozenset({
 })
 
 wordTrie = trie.Trie()
-customCmpleters = {}
 
 def initialize_trie():
     for command in commands:
@@ -56,13 +55,13 @@ def handle_builtin(args):
             print("cd:", args[1] + ": No such file or directory", file=sys.stderr)
     elif (command == "complete"):
         if (args[1] == "-p"):
-            path = customCmpleters.get(args[2])
+            path = completion.customCmpleters.get(args[2])
             if path is not None:
                 print("complete -C", "\'" + path + "\'", args[2])
             else:
                 print("complete:", args[2] + ":", "no completion specification", file=sys.stderr)
         elif (args[1] == "-C"):
-            customCmpleters[args[3]] = args[2]
+            completion.customCmpleters[args[3]] = args[2]
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
