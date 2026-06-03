@@ -9,7 +9,8 @@ commands = frozenset({
     "type",
     "pwd",
     "cd",
-    "complete"
+    "complete", 
+    "jobs"
 })
 
 wordTrie = trie.Trie()
