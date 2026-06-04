@@ -18,6 +18,7 @@ def main():
         os.dup2(originalOut, sys.stdout.fileno())
         os.dup2(originalIn, sys.stdin.fileno())
         os.dup2(originalErr, sys.stderr.fileno())
+        commands.handle_jobs(False)
         commandLine = input("$ ")
         args = parser.parse_cmd(commandLine)
         if (args[-1] == "&"):
