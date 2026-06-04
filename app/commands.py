@@ -3,6 +3,7 @@ import subprocess
 import sys
 from app import trie, completion
 from dataclasses import dataclass
+import heapq
 
 commands = frozenset({
     "exit",
@@ -25,6 +26,7 @@ class bgProcess:
 wordTrie = trie.Trie()
 bgCount = 0
 bgJobs = [] #list of bgProcess objects representing background jobs
+jobNums = [] #min heap of bg job numbers that are available
 
 def initialize_trie():
     for command in commands:
@@ -100,9 +102,14 @@ def handle_bg(args):
             process = subprocess.Popen(args)
         except FileNotFoundError: # could not find executable
             print(args[0] + ": not found", file=sys.stderr)
-    bgCount += 1
-    bgJobs.append(bgProcess(bgCount, process.pid, " ".join(args), "Running", process))
-    print("[" + str(bgCount) + "]", str(process.pid))
+    jobNum = None
+    if (len(jobNums) > 0):
+        jobNum = heapq.heappop(jobNums) #get smallest available job number
+    else:
+        bgCount += 1
+        jobNum = bgCount
+    bgJobs.append(bgProcess(jobNum, process.pid, " ".join(args), "Running", process))
+    print("[" + str(jobNum) + "]", str(process.pid))
 
 def handle_jobs(showRunning=True):
     global bgJobs
@@ -113,6 +120,7 @@ def handle_jobs(showRunning=True):
         if (status is not None):
             job.status = "Done"
             removeIndices.append(i)
+            heapq.heappush(jobNums, job.jobNum) #add job number back to available job numbers
         if (not showRunning and job.status == "Running"):
             continue
         print("[" + str(job.jobNum) + "]", end="")
