@@ -45,7 +45,7 @@ def handle_builtin(args):
     elif (command == "echo"):
         for i in range(1, len(args)): #print every arg
             print(args[i], end="")
-            if (i != len(args)):
+            if (i != len(args) - 1):
                 print(" ", end="")
         print("") #newline
     elif (command == "type"):
@@ -141,7 +141,7 @@ def handle_pipe(args):
             commands.append(args[startIndex:i])
             startIndex = i + 1
     commands.append(args[startIndex:])
-
+    
     pipeRead = None
     originalOut = os.dup(sys.stdout.fileno())
     processes = []
