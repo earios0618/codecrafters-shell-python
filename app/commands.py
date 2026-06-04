@@ -5,7 +5,7 @@ from app import trie, completion
 from dataclasses import dataclass
 import heapq
 
-commands = frozenset({
+commandList = frozenset({
     "exit",
     "echo",
     "type",
@@ -29,11 +29,11 @@ bgJobs = [] #list of bgProcess objects representing background jobs
 jobNums = [] #min heap of bg job numbers that are available
 
 def initialize_trie():
-    for command in commands:
+    for command in commandList:
         wordTrie.insert(command)
 
 def handle_cmd(args):
-    if args[0] in commands:
+    if args[0] in commandList:
         return handle_builtin(args)
     else:
         return handle_exec(args)
@@ -49,7 +49,7 @@ def handle_builtin(args):
                 print(" ", end="")
         print("") #newline
     elif (command == "type"):
-        if args[1] in commands:
+        if args[1] in commandList:
             print(args[1], "is a shell builtin")
         else:
             for dir in os.environ["PATH"].split(os.pathsep):
@@ -95,7 +95,7 @@ def handle_exec(args):
 def handle_bg(args):
     global bgCount
     process = None
-    if args[0] in commands:
+    if args[0] in commandList:
         process = subprocess.Popen([sys.executable, args[0]] + args[1:])
     else:
         try:
@@ -132,3 +132,37 @@ def handle_jobs(showRunning=True):
             print(" ", end=" ")
         print(f"{job.status:<24}", job.cmdString, sep="")
     bgJobs = [job for i, job in enumerate(bgJobs) if i not in removeIndices] #remove completed jobs from bgJobs list
+
+def handle_pipe(args):
+    commands = []
+    startIndex = 0
+    for i in range(len(args)):
+        if (args[i] == "|"):
+            commands.append(args[startIndex:i])
+            startIndex = i + 1
+    commands.append(args[startIndex:])
+
+    pipeRead = None
+    originalOut = os.dup(sys.stdout.fileno())
+    processes = []
+    for i in range(len(commands)):
+        if (i != 0): #set up stdin for current command
+            os.dup2(pipeRead, sys.stdin.fileno())
+            os.close(pipeRead)
+        if (i != len(commands) - 1): # set up stdout for current command
+            pipeRead, pipeWrite = os.pipe()
+            os.dup2(pipeWrite, sys.stdout.fileno())
+            os.close(pipeWrite)
+        else: #last command, restore stdout
+            os.dup2(originalOut, sys.stdout.fileno())
+            os.close(originalOut)
+        if (commands[i][0] in commandList):
+            handle_builtin(commands[i])
+        else:
+            try:
+                process = subprocess.Popen(commands[i])
+                processes.append(process)
+            except FileNotFoundError:
+                print(commands[i][0] + ": not found", file=sys.stderr)
+    for process in processes:
+        process.wait()

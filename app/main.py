@@ -21,9 +21,12 @@ def main():
         commands.handle_jobs(False)
         commandLine = input("$ ")
         args = parser.parse_cmd(commandLine)
-        if (args[-1] == "&"):
+        if (args[-1] == "&"): #background job
             args = args[:-1] #remove & from args
             commands.handle_bg(args)
+            continue
+        elif '|' in args: #pipeline
+            commands.handle_pipe(args)
             continue
         running = commands.handle_cmd(args)
     #close dupes
