@@ -12,7 +12,8 @@ commandList = frozenset({
     "pwd",
     "cd",
     "complete", 
-    "jobs"
+    "jobs",
+    "history"
 })
 
 @dataclass
@@ -80,6 +81,8 @@ def handle_builtin(args):
             completion.customCmpleters.pop(args[2], None) #remove custom completer for command if it exists
     elif (command == "jobs"):
         handle_jobs()
+    elif (command == "history"):
+        pass
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
@@ -141,7 +144,7 @@ def handle_pipe(args):
             commands.append(args[startIndex:i])
             startIndex = i + 1
     commands.append(args[startIndex:])
-    
+
     pipeRead = None
     originalOut = os.dup(sys.stdout.fileno())
     processes = []
