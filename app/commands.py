@@ -44,6 +44,7 @@ def handle_cmd(args):
 def handle_builtin(args):
     command = args[0]
     if (command == "exit"):
+        readline.write_history_file(os.getenv("HISTFILE"))
         return False
     elif (command == "echo"):
         for i in range(1, len(args)): #print every arg
