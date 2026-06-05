@@ -29,6 +29,7 @@ wordTrie = trie.Trie()
 bgCount = 0
 bgJobs = [] #list of bgProcess objects representing background jobs
 jobNums = [] #min heap of bg job numbers that are available
+appended = 0 #num of history entries appened to file
 
 def initialize_trie():
     for command in commandList:
@@ -84,13 +85,18 @@ def handle_builtin(args):
         handle_jobs()
     elif (command == "history"):
         start = 1
-        if (len(args) > 2 and args[1] == "-r"): #append history from file
-            readline.read_history_file(args[2])
-            return True
-        elif (len(args) > 2 and args[1]): #write history to file
-            readline.write_history_file(args[2])
-            return True
-        elif (len(args) > 1):
+        if (len(args) > 2):
+            if (args[1] == "-r"): #append history from file
+                readline.read_history_file(args[2])
+                return True
+            elif (args[1] == "-w"): #write history to file
+                readline.write_history_file(args[2])
+                return True
+            elif (args[1] == "-a"): # append history to file
+                readline.append_history_file(readline.get_current_history_length() - appended)
+                appended = readline.get_current_history_length()
+                return True
+        if (len(args) > 1):
             start = readline.get_current_history_length() - int(args[1]) + 1
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
