@@ -78,7 +78,7 @@ def parse_var(commandLine: str, start):
         nameEnd = commandLine.find(" ", nameStart)
         end = nameEnd
     varName = commandLine[nameStart:nameEnd] if nameEnd != -1 else commandLine[nameStart:]
-    varVal = commands.shellVars[varName]
+    varVal = commands.shellVars.get(varName, "")
     newLine = commandLine[:start] + varVal
     if (end != -1 and end < len(commandLine)):
         newLine += commandLine[end:]
