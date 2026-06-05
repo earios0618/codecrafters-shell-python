@@ -84,7 +84,10 @@ def handle_builtin(args):
         handle_jobs()
     elif (command == "history"):
         start = 1
-        if (len(args) > 1):
+        if (len(args) > 2 and args[1] == "-r"):
+            readline.read_history_file(args[2])
+            return True
+        elif (len(args) > 1):
             start = readline.get_current_history_length() - int(args[1]) + 1
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
