@@ -15,6 +15,7 @@ def main():
     histFile = os.getenv("HISTFILE")
     if (histFile and histFile != "/dev/null"): 
         readline.read_history_file(histFile)
+        commands.appended = readline.get_current_history_length()
     while (running):
         #restore streams
         os.dup2(originalOut, sys.stdout.fileno())

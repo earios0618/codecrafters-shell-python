@@ -42,9 +42,12 @@ def handle_cmd(args):
         return handle_exec(args)
 
 def handle_builtin(args):
+    global appended
     command = args[0]
     if (command == "exit"):
-        readline.write_history_file(os.getenv("HISTFILE"))
+        histFile = os.getenv("HISTFILE")
+        if (histFile and histFile != "/dev/null"): 
+            readline.append_history_file(readline.get_current_history_length() - appended, histFile)
         return False
     elif (command == "echo"):
         for i in range(1, len(args)): #print every arg
@@ -94,7 +97,6 @@ def handle_builtin(args):
                 readline.write_history_file(args[2])
                 return True
             elif (args[1] == "-a"): # append history to file
-                global appended
                 readline.append_history_file(readline.get_current_history_length() - appended, args[2])
                 appended = readline.get_current_history_length()
                 return True
