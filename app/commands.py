@@ -14,7 +14,8 @@ commandList = frozenset({
     "cd",
     "complete", 
     "jobs",
-    "history"
+    "history",
+    "declare"
 })
 
 @dataclass
@@ -104,6 +105,8 @@ def handle_builtin(args):
             start = readline.get_current_history_length() - int(args[1]) + 1
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
+    elif (command == "declare"):
+        pass
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
