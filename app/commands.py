@@ -4,6 +4,7 @@ import sys
 from app import trie, completion
 from dataclasses import dataclass
 import heapq
+import readline
 
 commandList = frozenset({
     "exit",
@@ -82,7 +83,8 @@ def handle_builtin(args):
     elif (command == "jobs"):
         handle_jobs()
     elif (command == "history"):
-        pass
+        for i in range(1, readline.get_current_history_length() + 1):
+            print("\t" + str(i), readline.get_history_item(i))
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
