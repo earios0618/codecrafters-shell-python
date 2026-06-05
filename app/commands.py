@@ -93,10 +93,11 @@ def handle_builtin(args):
                 readline.write_history_file(args[2])
                 return True
             elif (args[1] == "-a"): # append history to file
+                global appended
                 readline.append_history_file(readline.get_current_history_length() - appended)
                 appended = readline.get_current_history_length()
                 return True
-        if (len(args) > 1):
+        if (len(args) > 1): # only display last args[1] entries
             start = readline.get_current_history_length() - int(args[1]) + 1
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
