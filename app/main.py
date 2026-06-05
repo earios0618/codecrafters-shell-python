@@ -12,7 +12,9 @@ def main():
     readline.parse_and_bind("tab: complete")
     readline.set_completer(completion.complete)
     readline.set_completer_delims(" \t\n;")
-    readline.read_history_file(os.environ["HISTFILE"])
+    histFile = os.getenv("HISTFILE")
+    if (histFile and histFile != "/dev/null"): 
+        readline.read_history_file(histFile)
     while (running):
         #restore streams
         os.dup2(originalOut, sys.stdout.fileno())
