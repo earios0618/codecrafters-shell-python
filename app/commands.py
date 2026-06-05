@@ -94,7 +94,7 @@ def handle_builtin(args):
                 return True
             elif (args[1] == "-a"): # append history to file
                 global appended
-                readline.append_history_file(readline.get_current_history_length() - appended)
+                readline.append_history_file(readline.get_current_history_length() - appended, args[2])
                 appended = readline.get_current_history_length()
                 return True
         if (len(args) > 1): # only display last args[1] entries
