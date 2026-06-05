@@ -84,8 +84,11 @@ def handle_builtin(args):
         handle_jobs()
     elif (command == "history"):
         start = 1
-        if (len(args) > 2 and args[1] == "-r"):
+        if (len(args) > 2 and args[1] == "-r"): #append history from file
             readline.read_history_file(args[2])
+            return True
+        elif (len(args) > 2 and args[1]): #write history to file
+            readline.write_history_file(args[2])
             return True
         elif (len(args) > 1):
             start = readline.get_current_history_length() - int(args[1]) + 1
