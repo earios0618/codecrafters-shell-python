@@ -83,7 +83,10 @@ def handle_builtin(args):
     elif (command == "jobs"):
         handle_jobs()
     elif (command == "history"):
-        for i in range(1, readline.get_current_history_length() + 1):
+        start = 1
+        if (len(args) > 1):
+            start = readline.get_current_history_length() - int(args[1]) + 1
+        for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
     else:
         print(command + ": command not found", file=sys.stderr)
