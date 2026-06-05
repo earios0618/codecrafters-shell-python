@@ -106,6 +106,8 @@ def handle_builtin(args):
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
     elif (command == "declare"):
+        if (args[1] == "-p"):
+            print("declare:", args[2] + ":", "not found")
         pass
     else:
         print(command + ": command not found", file=sys.stderr)
