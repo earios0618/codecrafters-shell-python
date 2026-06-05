@@ -110,7 +110,7 @@ def handle_builtin(args):
         global shellVars
         if (args[1] == "-p"):
             if (args[2] in shellVars):
-                print("declare -- ", args[2] + "='", shellVars[args[2]], "'", sep="")
+                print("declare -- ", args[2] + "=\"", shellVars[args[2]], "\"", sep="")
             else:
                 print("declare:", args[2] + ":", "not found", file=sys.stderr)
         else:
