@@ -31,6 +31,7 @@ bgCount = 0
 bgJobs = [] #list of bgProcess objects representing background jobs
 jobNums = [] #min heap of bg job numbers that are available
 appended = 0 #num of history entries appened to file
+shellVars = {}
 
 def initialize_trie():
     for command in commandList:
@@ -106,9 +107,15 @@ def handle_builtin(args):
         for i in range(start, readline.get_current_history_length() + 1):
             print("\t" + str(i), readline.get_history_item(i))
     elif (command == "declare"):
+        global shellVars
         if (args[1] == "-p"):
-            print("declare:", args[2] + ":", "not found")
-        pass
+            if (args[2] in shellVars):
+                print("declare -- ", args[2] + "='", shellVars[args[2]], "'", sep="")
+            else:
+                print("declare:", args[2] + ":", "not found", file=sys.stderr)
+        else:
+            key, value = args[1].split("=")
+            shellVars[key] = value
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
