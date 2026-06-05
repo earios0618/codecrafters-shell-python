@@ -1,5 +1,6 @@
 import sys
 import os
+from app import commands
 
 def parse_cmd(commandLine):
     args = []
@@ -7,7 +8,9 @@ def parse_cmd(commandLine):
     inDouble = False
     takeLiteral = False
     arg = ""
-    for ch in commandLine:
+    i = 0
+    while i < len(commandLine):
+        ch = commandLine[i]
         if (takeLiteral):
             takeLiteral = False
             if (inDouble and not (ch == '"' or ch == '\\' or ch == '$' or ch == '`' or ch == '\n')):
@@ -19,12 +22,16 @@ def parse_cmd(commandLine):
             inDouble = not inDouble
         elif (not inSingle and ch == '\\'):
             takeLiteral = True
+        elif (not inSingle and ch == "$"):
+            commandLine = parse_var(commandLine, i)
+            i -= 1
         elif (not inSingle and not inDouble and ch == ' '):
             if (len(arg) >= 1):
                 args.append(arg)
                 arg = ""
         else:
             arg += ch
+        i += 1
 
     if (len(arg) >= 1): 
         args.append(arg)
@@ -58,3 +65,13 @@ def redirect(changeFD, toPath, mode):
     tofile = os.open(toPath, flags)
     os.dup2(tofile, changeFD)
     os.close(tofile)
+
+def parse_var(commandLine: str, start):
+    nameEnd = commandLine.find(" ", start)
+    varName = commandLine[start + 1:nameEnd] if nameEnd != -1 else commandLine[start + 1:]
+    varVal = commands.shellVars[varName]
+    valEnd = start + len(varVal)
+    newLine = commandLine[:start] + varVal
+    if (nameEnd != -1):
+        newLine += commandLine[nameEnd:]
+    return newLine

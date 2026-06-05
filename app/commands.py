@@ -116,7 +116,7 @@ def handle_builtin(args):
                 print("declare:", args[2] + ":", "not found", file=sys.stderr)
         else:
             key, value = args[1].split("=")
-            if (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) is not None):
+            if (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) is not None): #check name validity
                 shellVars[key] = value
             else:
                 print("declare: `", args[1], "': not a valid identifier", sep="")
