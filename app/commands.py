@@ -5,6 +5,7 @@ from app import trie, completion
 from dataclasses import dataclass
 import heapq
 import readline
+import re
 
 commandList = frozenset({
     "exit",
@@ -115,7 +116,10 @@ def handle_builtin(args):
                 print("declare:", args[2] + ":", "not found", file=sys.stderr)
         else:
             key, value = args[1].split("=")
-            shellVars[key] = value
+            if (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) is not None):
+                shellVars[key] = value
+            else:
+                print("declare: `", args[1], "': not a valid identifier", sep="")
     else:
         print(command + ": command not found", file=sys.stderr)
     return True
