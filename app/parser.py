@@ -67,11 +67,19 @@ def redirect(changeFD, toPath, mode):
     os.close(tofile)
 
 def parse_var(commandLine: str, start):
-    nameEnd = commandLine.find(" ", start)
-    varName = commandLine[start + 1:nameEnd] if nameEnd != -1 else commandLine[start + 1:]
+    nameEnd = None
+    nameStart = start + 1
+    end = None
+    if (commandLine[start + 1] == "{"):
+        nameStart += 1
+        nameEnd = commandLine.find("}", start + 2)
+        end = nameEnd + 1
+    else:
+        nameEnd = commandLine.find(" ", nameStart)
+        end = nameEnd
+    varName = commandLine[nameStart:nameEnd] if nameEnd != -1 else commandLine[nameStart:]
     varVal = commands.shellVars[varName]
-    valEnd = start + len(varVal)
     newLine = commandLine[:start] + varVal
-    if (nameEnd != -1):
-        newLine += commandLine[nameEnd:]
+    if (end != -1 and end < len(commandLine)):
+        newLine += commandLine[end:]
     return newLine
